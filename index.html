@@ -296,13 +296,6 @@
     <!-- Main Container -->
     <main class="w-full max-w-md mx-auto z-10 my-auto pt-10 pb-6">
 
-        <!-- Default Mode Helper Banner (Shown only when no custom URL params exist) -->
-        <div id="default-banner" class="hidden mb-5 glass-card rounded-2xl p-3.5 text-center border-pink-200 shadow-sm animate-fade-in">
-            <p class="text-xs sm:text-sm text-pink-700 leading-relaxed">
-                ✨ นี่คือหน้าตัวอย่าง! กดปุ่ม <button onclick="openEditorModal()" class="underline font-bold text-pink-600 hover:text-pink-800">✏️ สร้างการ์ด / QR</button> มุมขวาบน เพื่อใส่ชื่อแฟน ข้อความบอกรัก และสร้าง QR Code ส่งให้แฟนได้เลย
-            </p>
-        </div>
-
         <!-- STEP 1: ENVELOPE SURPRISE SCREEN -->
         <section id="envelope-screen" class="flex flex-col items-center justify-center text-center py-6">
             <div class="mb-6">
@@ -502,9 +495,9 @@
         // 1. DEFAULT DATA & URL STATE MANAGEMENT
         // ==========================================
         const DEFAULT_DATA = {
-            to: "คนน่ารักของเค้า",
+            to: "มอมแมม",
             msg: "ขอบคุณที่เข้ามาเป็นเรื่องราวดี ๆ ในทุกวันของเค้านะ อยู่ข้าง ๆ กันแบบนี้ไปนาน ๆ เลยน้า รักเธอที่สุดเลย 💕",
-            from: "คนที่รักเธอที่สุด"
+            from: "โซเอง"
         };
 
         let currentData = { ...DEFAULT_DATA };
