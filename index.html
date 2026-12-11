@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ข้อความลับถึงคนพิเศษ 💌</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Mali (น่ารัก ละมุน) & Prompt (อ่านง่าย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --pink-light: #fff0f5;
+            --pink-soft: #ffd6e7;
+            --pink-main: #ff7597;
+            --pink-dark: #e6396b;
+            --cream: #fffaf7;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Mali', 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe3ec 45%, #ffd6e7 100%);
+            min-height: 100dvh;
+            margin: 0;
+            overflow-x: hidden;
+            color: #5c2b3d;
+            position: relative;
+        }
+
+        .font-prompt {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 45px -10px rgba(230, 57, 107, 0.18), 0 4px 15px rgba(255, 117, 151, 0.1);
+        }
+
+        /* Floating Hearts Background */
+        .bg-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.45;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Interactive Envelope Styling */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.97);
+        }
+
+        .envelope {
+            position: relative;
+            width: 290px;
+            height: 195px;
+            background: #ff8fab;
+            border-radius: 16px;
+            box-shadow: 0 18px 35px rgba(230, 57, 107, 0.25);
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 330px;
+                height: 220px;
+            }
+        }
+
+        /* Letter Inside Envelope */
+        .envelope-letter {
+            position: absolute;
+            bottom: 10px;
+            left: 5%;
+            width: 90%;
+            height: 85%;
+            background: #fffdf9;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed #ffb3c6;
+        }
+
+        .envelope.open .envelope-letter {
+            transform: translateY(-85px);
+        }
+
+        /* Envelope Pocket (Front Triangles) */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 16px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ffa6be 0%, #ff7597 100%);
+            clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff638a;
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+        }
+
+        /* Envelope Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(180deg, #ff5c85 0%, #ff7597 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.6s ease-in-out, z-index 0.2s;
+            z-index: 4;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Wax Seal Heart */
+        .wax-seal {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            background: radial-gradient(circle at 30% 30%, #ff3366, #c9184a);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(201, 24, 74, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            transition: all 0.4s ease;
+            animation: pulseHeart 1.6s infinite ease-in-out;
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.3);
+            pointer-events: none;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Card Reveal Animation */
+        .reveal-card {
+            animation: cardPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(35px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Bounce Heart */
+        .heart-beat {
+            display: inline-block;
+            animation: beat 1.2s infinite ease-in-out;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.18); }
+            45% { transform: scale(0.95); }
+            65% { transform: scale(1.12); }
+        }
+
+        /* Confetti Particle */
+        .confetti-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            user-select: none;
+        }
+
+        /* Runaway Button Smooth Transition */
+        #btn-no {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.25s ease, top 0.25s ease;
+        }
+
+        /* Custom Scrollbar for Modal */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 240, 245, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff9ebb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Background Floating Hearts Container -->
+    <div id="bg-hearts-container" aria-hidden="true"></div>
+
+    <!-- Top Floating Controls -->
+    <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 sm:px-6 pointer-events-none">
+        <!-- Music Toggle Button -->
+        <button id="btn-music" onclick="toggleMusic()" class="pointer-events-auto flex items-center gap-2 px-3.5 py-2 rounded-full glass-card text-pink-600 hover:bg-white transition shadow-sm text-xs sm:text-sm font-medium active:scale-95" title="เปิด/ปิดเสียงดนตรีกล่องเพลง">
+            <span id="music-icon" class="text-base">🎵</span>
+            <span id="music-text" class="hidden sm:inline">เสียงเพลง: ปิด</span>
+        </button>
+
+        <!-- Edit / Create QR Code Button -->
+        <button id="btn-open-editor" onclick="openEditorModal()" class="pointer-events-auto flex items-center gap-1.5 px-3.5 py-2 rounded-full glass-card text-pink-600 hover:bg-white transition shadow-sm text-xs sm:text-sm font-medium active:scale-95" title="แก้ไขข้อความ & สร้าง QR Code">
+            <span>✏️</span>
+            <span>สร้างการ์ด / QR</span>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md mx-auto z-10 my-auto pt-10 pb-6">
+
+        <!-- Default Mode Helper Banner (Shown only when no custom URL params exist) -->
+        <div id="default-banner" class="hidden mb-5 glass-card rounded-2xl p-3.5 text-center border-pink-200 shadow-sm animate-fade-in">
+            <p class="text-xs sm:text-sm text-pink-700 leading-relaxed">
+                ✨ นี่คือหน้าตัวอย่าง! กดปุ่ม <button onclick="openEditorModal()" class="underline font-bold text-pink-600 hover:text-pink-800">✏️ สร้างการ์ด / QR</button> มุมขวาบน เพื่อใส่ชื่อแฟน ข้อความบอกรัก และสร้าง QR Code ส่งให้แฟนได้เลย
+            </p>
+        </div>
+
+        <!-- STEP 1: ENVELOPE SURPRISE SCREEN -->
+        <section id="envelope-screen" class="flex flex-col items-center justify-center text-center py-6">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/80 text-pink-600 text-xs sm:text-sm font-semibold shadow-sm mb-3 border border-pink-100">
+                    💌 มีข้อความพิเศษส่งถึงคุณ
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-pink-700 drop-shadow-sm">
+                    ถึง... <span id="preview-to-name" class="text-rose-600 underline decoration-pink-300 decoration-wavy underline-offset-4">คนน่ารักของเค้า</span> 💕
+                </h1>
+            </div>
+
+            <!-- Interactive 3D-like Envelope -->
+            <div class="envelope-wrapper my-4" onclick="openEnvelope()">
+                <div id="envelope-box" class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-letter">
+                        <p class="text-pink-500 font-bold text-sm">For You ❤️</p>
+                        <p class="text-xs text-gray-500 mt-1">กำลังเปิดอ่านความในใจ...</p>
+                    </div>
+                    <div class="envelope-pocket"></div>
+                    <div class="wax-seal">
+                        <svg class="w-7 h-7 text-white fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Button -->
+            <button onclick="openEnvelope()" class="mt-8 px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold text-base sm:text-lg shadow-lg shadow-pink-300/60 hover:from-pink-600 hover:to-rose-600 active:scale-95 transition flex items-center gap-2">
+                <span>แตะเพื่อเปิดข้อความลับ</span>
+                <span class="text-xl">💌</span>
+            </button>
+            <p class="text-xs text-pink-500/80 mt-3">(เปิดเสียงเพื่อความโรแมนติกนะ 🎶)</p>
+        </section>
+
+        <!-- STEP 2: LOVE LETTER CARD & MINI GAME -->
+        <section id="letter-screen" class="hidden">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden reveal-card">
+                <!-- Decorative Corner Hearts -->
+                <div class="absolute -top-4 -right-4 text-5xl opacity-15 rotate-12 select-none">💖</div>
+                <div class="absolute -bottom-4 -left-4 text-5xl opacity-15 -rotate-12 select-none">🌸</div>
+
+                <!-- Header Illustration -->
+                <div class="flex justify-center mb-4">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-200 to-rose-100 flex items-center justify-center shadow-inner border border-white">
+                        <span class="text-3xl heart-beat">💝</span>
+                    </div>
+                </div>
+
+                <!-- Recipient -->
+                <div class="text-center mb-5">
+                    <p class="text-xs uppercase tracking-wider text-pink-400 font-prompt mb-1">A Special Message For</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-rose-600">
+                        ถึง <span id="card-to-name">คนน่ารักของเค้า</span> 🥰
+                    </h2>
+                </div>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-2 my-4 opacity-60">
+                    <span class="h-px w-12 bg-pink-300"></span>
+                    <span class="text-pink-400 text-xs">♥</span>
+                    <span class="h-px w-12 bg-pink-300"></span>
+                </div>
+
+                <!-- Love Confession Message -->
+                <div class="bg-white/70 rounded-2xl p-5 border border-pink-100/80 shadow-inner my-4">
+                    <p id="card-message" class="text-base sm:text-lg text-gray-700 leading-relaxed whitespace-pre-line text-center font-medium">
+                        ขอบคุณที่เข้ามาเป็นเรื่องราวดี ๆ ในทุกวันของเค้านะ รักเธอที่สุดเลย 💕
+                    </p>
+                </div>
+
+                <!-- Sender Signature -->
+                <div class="text-right mt-4 mb-6 pr-2">
+                    <p class="text-sm text-pink-500">ด้วยรักทั้งหมดที่มี,</p>
+                    <p class="text-base sm:text-lg font-bold text-rose-600 mt-0.5">
+                        จาก <span id="card-from-name">คนที่รักเธอที่สุด</span> 🌷
+                    </p>
+                </div>
+
+                <!-- Mini Game Section -->
+                <div id="minigame-box" class="mt-6 pt-5 border-t border-pink-200/70 text-center">
+                    <p class="text-base sm:text-lg font-bold text-pink-700 mb-4">
+                        ถามจริง ๆ นะ... รักเค้ามั้ย? 🥺
+                    </p>
+
+                    <div id="game-buttons-area" class="relative flex items-center justify-center gap-4 min-h-[64px]">
+                        <!-- YES Button -->
+                        <button id="btn-yes" onclick="handleYesClick()" class="z-10 px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-base shadow-md shadow-pink-300 hover:scale-105 active:scale-95 transition-transform">
+                            รักที่สุด ❤️
+                        </button>
+
+                        <!-- RUNAWAY NO Button -->
+                        <button id="btn-no" onmouseenter="dodgeNoButton()" ontouchstart="dodgeNoButton(event)" onclick="dodgeNoButton(event)" class="px-5 py-3 rounded-full bg-white text-gray-500 border border-pink-200 font-medium text-sm shadow-sm select-none">
+                            ไม่รัก 😜
+                        </button>
+                    </div>
+                    <p id="dodge-hint" class="text-xs text-pink-400 mt-2 h-4 transition-opacity opacity-0">แบร่! กดไม่โดนหรอก กด "รักที่สุด" ซะดี ๆ 😘</p>
+                </div>
+
+                <!-- Final Celebration Message (Hidden until YES is clicked) -->
+                <div id="yes-celebration" class="hidden mt-6 pt-5 border-t border-pink-200/70 text-center reveal-card">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-bold mb-2">
+                        เย้!! รู้ใจที่สุดเลย 🎉
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-rose-600 mb-2">
+                        เค้าก็รักเธอที่สุดเหมือนกัน! 💖
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        อยู่เป็นความสุขและรอยยิ้มของกันและกันแบบนี้ไปนาน ๆ เลยน้าาา 💑✨
+                    </p>
+                    <button onclick="triggerHeartExplosion()" class="mt-4 px-5 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 text-xs font-semibold transition active:scale-95">
+                        โปรยหัวใจอีกรอบ 💕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Replay Envelope Button -->
+            <div class="text-center mt-4">
+                <button onclick="resetToEnvelope()" class="text-xs text-pink-600/80 hover:text-pink-700 underline">
+                    ↺ พับเก็บใส่ซองจดหมายอีกครั้ง
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: CUSTOMIZE MESSAGE & QR CODE GENERATOR -->
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pink-950/40 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-2xl border border-pink-100 my-auto relative animate-fade-in">
+            <!-- Close Button -->
+            <button onclick="closeEditorModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-50 text-pink-500 hover:bg-pink-100 flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+
+            <div class="text-center mb-5">
+                <span class="text-2xl">💌</span>
+                <h2 class="text-xl font-bold text-rose-600 mt-1">สร้างการ์ดบอกรัก & QR Code</h2>
+                <p class="text-xs text-gray-500 font-prompt mt-0.5">ปรับแต่งข้อความแล้วสร้าง QR Code ส่งให้แฟนได้เลย</p>
+            </div>
+
+            <!-- Form Inputs -->
+            <div class="space-y-3.5 text-left">
+                <div>
+                    <label class="block text-xs font-semibold text-pink-700 mb-1">ถึง (ชื่อแฟน / สรรพนามน่ารัก ๆ)</label>
+                    <input id="input-to" type="text" maxlength="40" placeholder="เช่น ที่รัก, เบบี๋, น้องมายด์" class="w-full px-4 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm bg-pink-50/30">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-pink-700 mb-1">ข้อความในใจที่อยากบอก</label>
+                    <textarea id="input-msg" rows="3" maxlength="300" placeholder="เขียนความในใจซึ้ง ๆ หรือน่ารัก ๆ..." class="w-full px-4 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm bg-pink-50/30 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-pink-700 mb-1">จาก (ชื่อของคุณ)</label>
+                    <input id="input-from" type="text" maxlength="40" placeholder="เช่น เค้าเอง, แฟนสุดหล่อ, พี่บอส" class="w-full px-4 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm bg-pink-50/30">
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+                <button onclick="saveAndGenerateQR()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-semibold text-sm shadow-md shadow-pink-200 hover:from-pink-600 hover:to-rose-600 active:scale-95 transition flex items-center justify-center gap-1.5">
+                    <span>สร้าง QR Code ส่งให้แฟน 📱</span>
+                </button>
+            </div>
+
+            <!-- QR Code Output Area -->
+            <div id="qr-result-section" class="hidden mt-5 pt-5 border-t border-pink-100 text-center">
+                <p class="text-xs font-semibold text-pink-600 mb-3">✨ สแกน QR Code นี้เพื่อเปิดการ์ดของคุณ ✨</p>
+                
+                <!-- QR Canvas Container -->
+                <div class="inline-block p-3.5 bg-white rounded-2xl shadow-md border-2 border-pink-200">
+                    <div id="qrcode-container" class="flex items-center justify-center"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 mt-4">
+                    <button onclick="downloadQRCode()" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs border border-rose-200 transition flex items-center justify-center gap-1.5 active:scale-95">
+                        <span>📥</span>
+                        <span>บันทึกรูป QR</span>
+                    </button>
+                    <button onclick="copyShareLink()" class="py-2.5 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 font-semibold text-xs border border-pink-200 transition flex items-center justify-center gap-1.5 active:scale-95">
+                        <span>🔗</span>
+                        <span>คัดลอกลิงก์</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-gray-900/85 text-white text-xs sm:text-sm font-prompt shadow-lg backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        ข้อความแจ้งเตือน
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DEFAULT DATA & URL STATE MANAGEMENT
+        // ==========================================
+        const DEFAULT_DATA = {
+            to: "คนน่ารักของเค้า",
+            msg: "ขอบคุณที่เข้ามาเป็นเรื่องราวดี ๆ ในทุกวันของเค้านะ อยู่ข้าง ๆ กันแบบนี้ไปนาน ๆ เลยน้า รักเธอที่สุดเลย 💕",
+            from: "คนที่รักเธอที่สุด"
+        };
+
+        let currentData = { ...DEFAULT_DATA };
+        let yesScale = 1;
+        let dodgeCount = 0;
+
+        // Parse URL Query Parameters on Load
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const toParam = params.get('to');
+            const msgParam = params.get('msg');
+            const fromParam = params.get('from');
+
+            if (toParam || msgParam || fromParam) {
+                currentData.to = toParam ? toParam.trim() : DEFAULT_DATA.to;
+                currentData.msg = msgParam ? msgParam.trim() : DEFAULT_DATA.msg;
+                currentData.from = fromParam ? fromParam.trim() : DEFAULT_DATA.from;
+                document.getElementById('default-banner').classList.add('hidden');
+            } else {
+                // Show helper banner when opened without parameters
+                document.getElementById('default-banner').classList.remove('hidden');
+            }
+
+            applyDataToUI();
+        }
+
+        // Render currentData into DOM elements
+        function applyDataToUI() {
+            document.getElementById('preview-to-name').textContent = currentData.to;
+            document.getElementById('card-to-name').textContent = currentData.to;
+            document.getElementById('card-message').textContent = currentData.msg;
+            document.getElementById('card-from-name').textContent = currentData.from;
+
+            // Sync Editor inputs
+            document.getElementById('input-to').value = currentData.to;
+            document.getElementById('input-msg').value = currentData.msg;
+            document.getElementById('input-from').value = currentData.from;
+        }
+
+        // ==========================================
+        // 2. FLOATING BACKGROUND HEARTS
+        // ==========================================
+        function createBackgroundHearts() {
+            const container = document.getElementById('bg-hearts-container');
+            const heartSymbols = ['💕', '💖', '💗', '🌸', '✨', '💓'];
+            const count = 16;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.fontSize = `${Math.random() * 16 + 14}px`;
+                heart.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                heart.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(heart);
+            }
+        }
+
+        // ==========================================
+        // 3. ENVELOPE INTERACTION & HEART CONFETTI
+        // ==========================================
+        let isEnvelopeOpened = false;
+
+        function openEnvelope() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
+
+            // Start gentle music automatically on user interaction if not muted
+            if (!isMusicPlaying && !userManuallyMuted) {
+                startMusic();
+            }
+
+            const envelope = document.getElementById('envelope-box');
+            envelope.classList.add('open');
+
+            // Trigger Heart Confetti
+            triggerHeartExplosion();
+
+            // Transition to Love Card after envelope flap opens
+            setTimeout(() => {
+                document.getElementById('envelope-screen').classList.add('hidden');
+                document.getElementById('default-banner').classList.add('hidden');
+                document.getElementById('letter-screen').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 950);
+        }
+
+        function resetToEnvelope() {
+            isEnvelopeOpened = false;
+            yesScale = 1;
+            dodgeCount = 0;
+
+            const envelope = document.getElementById('envelope-box');
+            envelope.classList.remove('open');
+
+            // Reset Mini Game state
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            btnYes.style.transform = 'scale(1)';
+            btnNo.style.transform = 'translate(0px, 0px)';
+            document.getElementById('dodge-hint').style.opacity = '0';
+            document.getElementById('minigame-box').classList.remove('hidden');
+            document.getElementById('yes-celebration').classList.add('hidden');
+
+            document.getElementById('letter-screen').classList.add('hidden');
+            document.getElementById('envelope-screen').classList.remove('hidden');
+        }
+
+        // Heart Confetti Burst Effect
+        function triggerHeartExplosion() {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '🌸', '✨'];
+            const particleCount = 42;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'confetti-heart';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.fontSize = `${Math.random() * 18 + 16}px`;
+
+                // Start near center
+                const startX = window.innerWidth / 2 + (Math.random() - 0.5) * 80;
+                const startY = window.innerHeight / 2 + (Math.random() - 0.5) * 60;
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+
+                document.body.appendChild(particle);
+
+                // Random velocity vector
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 240 + 100;
+                const destX = Math.cos(angle) * velocity;
+                const destY = Math.sin(angle) * velocity - 120; // slight upward bias
+                const rotation = (Math.random() - 0.5) * 720;
+
+                const anim = particle.animate([
+                    { transform: 'translate(0, 0) rotate(0deg) scale(0.5)', opacity: 1 },
+                    { transform: `translate(${destX}px, ${destY}px) rotate(${rotation}deg) scale(1.2)`, opacity: 1, offset: 0.7 },
+                    { transform: `translate(${destX * 1.1}px, ${destY + 180}px) rotate(${rotation * 1.2}deg) scale(0.8)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 900 + 1100,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                });
+
+                anim.onfinish = () => particle.remove();
+            }
+        }
+
+        // ==========================================
+        // 4. MINI-GAME: RUNAWAY "NO" BUTTON
+        // ==========================================
+        function dodgeNoButton(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            const btnNo = document.getElementById('btn-no');
+            const btnYes = document.getElementById('btn-yes');
+            const hint = document.getElementById('dodge-hint');
+
+            dodgeCount++;
+
+            // Calculate safe random offset within mobile-friendly bounds
+            const maxOffsetX = Math.min(115, window.innerWidth * 0.28);
+            const maxOffsetY = 75;
+
+            const randomX = (Math.random() * 2 - 1) * maxOffsetX;
+            const randomY = (Math.random() * 2 - 1) * maxOffsetY;
+
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            // Grow the "YES" button slightly each time they try to press "NO"
+            yesScale = Math.min(yesScale + 0.08, 1.45);
+            btnYes.style.transform = `scale(${yesScale})`;
+
+            // Play cute little boop sound if music system is active
+            playCuteBoop();
+
+            // Show playful hint text
+            const hints = [
+                'แบร่! กดไม่โดนหรอก กด "รักที่สุด" ซะดี ๆ 😘',
+                'แน่ะ! ยังจะพยายามกดอีกเหรอ 😜',
+                'ปุ่มนี้เสียแล้ว กดปุ่มสีชมพูข้าง ๆ เลย ❤️',
+                'หนีเก่งนะบอกเลย กด "รักที่สุด" เถอะน้า 🥺'
+            ];
+            hint.textContent = hints[dodgeCount % hints.length];
+            hint.style.opacity = '1';
+        }
+
+        function handleYesClick() {
+            triggerHeartExplosion();
+            playSuccessChime();
+            document.getElementById('minigame-box').classList.add('hidden');
+            document.getElementById('yes-celebration').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 5. WEB AUDIO API: ROMANTIC MUSIC BOX
+        // ==========================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let userManuallyMuted = false;
+        let melodyInterval = null;
+        let noteIndex = 0;
+
+        // Sweet romantic music-box melody (Frequencies in Hz - C Major / F Major gentle arpeggio)
+        const ROMANTIC_MELODY = [
+            523.25, 659.25, 783.99, 1046.50, // C5 E5 G5 C6
+            987.77, 783.99, 659.25, 587.33,  // B5 G5 E5 D5
+            523.25, 659.25, 880.00, 1046.50, // C5 E5 A5 C6
+            987.77, 880.00, 783.99, 0,       // B5 A5 G5 (rest)
+            698.46, 880.00, 1046.50, 987.77, // F5 A5 C6 B5
+            783.99, 659.25, 587.33, 659.25,  // G5 E5 D5 E5
+            523.25, 587.33, 659.25, 523.25   // C5 D5 E5 C5
+        ];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playMusicBoxNote(freq) {
+            if (!freq || !audioCtx || !isMusicPlaying) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Sine wave with gentle bell envelope sounds like a music box
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.15);
+        }
+
+        function playCuteBoop() {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(620, now + 0.12);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        }
+
+        function playSuccessChime() {
+            initAudioContext();
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                setTimeout(() => {
+                    if (!audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.95);
+                }, idx * 110);
+            });
+        }
+
+        function startMusic() {
+            initAudioContext();
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            updateMusicButtonUI();
+
+            noteIndex = 0;
+            playMusicBoxNote(ROMANTIC_MELODY[noteIndex]);
+            melodyInterval = setInterval(() => {
+                noteIndex = (noteIndex + 1) % ROMANTIC_MELODY.length;
+                playMusicBoxNote(ROMANTIC_MELODY[noteIndex]);
+            }, 480);
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            clearInterval(melodyInterval);
+            updateMusicButtonUI();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                userManuallyMuted = true;
+                stopMusic();
+            } else {
+                userManuallyMuted = false;
+                startMusic();
+            }
+        }
+
+        function updateMusicButtonUI() {
+            const icon = document.getElementById('music-icon');
+            const text = document.getElementById('music-text');
+            if (isMusicPlaying) {
+                icon.textContent = '🎶';
+                text.textContent = 'เสียงเพลง: เปิด';
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'เสียงเพลง: ปิด';
+            }
+        }
+
+        // ==========================================
+        // 6. EDITOR MODAL & QR CODE GENERATOR
+        // ==========================================
+        let qrInstance = null;
+
+        function openEditorModal() {
+            applyDataToUI();
+            const modal = document.getElementById('editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditorModal() {
+            const modal = document.getElementById('editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function buildShareableURL() {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const params = new URLSearchParams();
+            params.set('to', currentData.to);
+            params.set('msg', currentData.msg);
+            params.set('from', currentData.from);
+            return `${baseUrl}?${params.toString()}`;
+        }
+
+        function saveAndGenerateQR() {
+            const toVal = document.getElementById('input-to').value.trim() || DEFAULT_DATA.to;
+            const msgVal = document.getElementById('input-msg').value.trim() || DEFAULT_DATA.msg;
+            const fromVal = document.getElementById('input-from').value.trim() || DEFAULT_DATA.from;
+
+            currentData = { to: toVal, msg: msgVal, from: fromVal };
+            applyDataToUI();
+
+            // Update browser URL without reloading page
+            const shareUrl = buildShareableURL();
+            try {
+                window.history.replaceState({}, '', shareUrl);
+            } catch (e) {
+                // Fallback if running in restricted sandboxed iframe
+                console.warn('History replaceState restricted:', e);
+            }
+
+            // Hide default helper banner since user customized it
+            document.getElementById('default-banner').classList.add('hidden');
+
+            // Generate QR Code
+            const qrContainer = document.getElementById('qrcode-container');
+            qrContainer.innerHTML = ''; // Clear previous QR
+
+            try {
+                qrInstance = new QRCode(qrContainer, {
+                    text: shareUrl,
+                    width: 190,
+                    height: 190,
+                    colorDark: "#c9184a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+
+                document.getElementById('qr-result-section').classList.remove('hidden');
+                showToast('บันทึกข้อความและสร้าง QR Code เรียบร้อยแล้ว! 💖');
+            } catch (err) {
+                showToast('เกิดข้อผิดพลาดในการสร้าง QR Code กรุณาลองใหม่');
+            }
+        }
+
+        // Download QR Code as a Cute Framed PNG Image
+        function downloadQRCode() {
+            const qrContainer = document.getElementById('qrcode-container');
+            const sourceCanvas = qrContainer.querySelector('canvas');
+            const sourceImg = qrContainer.querySelector('img');
+
+            if (!sourceCanvas && !sourceImg) {
+                showToast('กรุณากดสร้าง QR Code ก่อนดาวน์โหลดนะคะ');
+                return;
+            }
+
+            // Create a cute framed card canvas for downloading
+            const exportCanvas = document.createElement('canvas');
+            const ctx = exportCanvas.getContext('2d');
+            exportCanvas.width = 400;
+            exportCanvas.height = 500;
+
+            // Soft Pink Background
+            ctx.fillStyle = '#fff0f5';
+            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+            // White Inner Card
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(24, 24, 352, 452, 28);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#ffb3c6';
+            ctx.stroke();
+
+            // Header Text
+            ctx.fillStyle = '#e6396b';
+            ctx.font = 'bold 24px "Mali", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('💌 สแกนเพื่อเปิดข้อความลับ 💌', 200, 78);
+
+            ctx.fillStyle = '#ff7597';
+            ctx.font = '600 18px "Mali", sans-serif';
+            ctx.fillText(`ถึง: ${currentData.to}`, 200, 112);
+
+            // Draw QR Code in Center
+            const drawSource = sourceCanvas || sourceImg;
+            ctx.drawImage(drawSource, 95, 140, 210, 210);
+
+            // Footer Text
+            ctx.fillStyle = '#804d5d';
+            ctx.font = '500 16px "Mali", sans-serif';
+            ctx.fillText(`จาก: ${currentData.from}`, 200, 395);
+
+            ctx.fillStyle = '#ff8fab';
+            ctx.font = '14px "Prompt", sans-serif';
+            ctx.fillText('เปิดกล้องมือถือสแกนได้เลย 💕', 200, 435);
+
+            // Trigger Download
+            const link = document.createElement('a');
+            link.download = `love-qr-${Date.now()}.png`;
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('บันทึกรูปการ์ด QR Code ลงเครื่องแล้ว! 📥');
+        }
+
+        // Copy Shareable Link (Uses execCommand fallback for iFrame compatibility)
+        function copyShareLink() {
+            const shareUrl = buildShareableURL();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareUrl;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกลิงก์เรียบร้อย! ส่งให้แฟนในแชทได้เลย 🔗');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากช่อง URL');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast Notification Helper
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // ==========================================
+        // 7. INITIALIZE ON PAGE LOAD
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            createBackgroundHearts();
+            loadFromURL();
+        });
+    </script>
+</body>
+</html>
